@@ -14,6 +14,7 @@ class ParserApplication(ModelVisitor):
     Attributes:
         tests (list): List of objects with attributes name (str), doc (str) and tags (list).
         variables (dict): Dictionary mapping variables, e.g. '${MESSAGE}', to their values
+        title (str): Optional document heading from the suite's Title metadata.
     """
     TestAttributes = namedtuple('TestAttributes', 'name doc tags')
 
@@ -30,11 +31,17 @@ class ParserApplication(ModelVisitor):
         self.model = get_model(self.robot_file)
         self.tests = []
         self.variables = {}
+        self.title = ''
         self.tags_for_inclusion = tags_for_inclusion
 
     def run(self):
         """Runs the parser on the parsed Robot Framework model."""
         self.visit(self.model)
+
+    def visit_Metadata(self, node):
+        """Keep the suite title on a single line for the RST heading."""
+        if (node.get_value(Token.NAME) or '').casefold() == 'title':
+            self.title = ' '.join(node.get_values(Token.ARGUMENT)).strip()
 
     def visit_VariableSection(self, node):
         """Visitor method for 'Variable' sections. Extracts scalar variables and their values."""

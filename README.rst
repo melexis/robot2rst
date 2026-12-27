@@ -99,6 +99,18 @@ To convert a Robot file to RST:
     --trim-suffix         If the suffix of any prefix or --tags argument ends with '_-' it gets trimmed to
                             '-'.
 
+To override the top-level heading without changing the output filename or its
+cross-reference target, set the suite's ``Title`` metadata:
+
+.. code-block:: robotframework
+
+    *** Settings ***
+    Metadata    Title    Sensor qualification tests
+
+The metadata name is case-insensitive. Continuation lines are joined with spaces.
+If the title is empty or absent, the heading is derived from the output filename
+as usual, including the ``_qtp`` and ``_itp`` naming conventions.
+
 Style Checker & Fixer
 =====================
 

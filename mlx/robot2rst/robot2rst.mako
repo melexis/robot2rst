@@ -1,9 +1,9 @@
 <%
 import re
 
-title = suite
+title = parser.title or suite
 match = re.match(r"(.+)_[qi]tp", suite)
-if match:
+if match and not parser.title:
     title = f"{test_type.capitalize()} Test Plan for {match.group(1)}"
 
 def to_traceable_item(name, prefix=''):

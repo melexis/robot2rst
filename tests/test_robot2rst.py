@@ -213,6 +213,26 @@ My Test Case
         assert "This is a test case" in rst_content
 
 
+@pytest.mark.parametrize("metadata, stem, expected", [
+    ("Metadata    Title    Sensor checks", "sensor_qtp", "Sensor checks"),
+    ("Metadata    title    Sensor\n...    checks", "sensor", "Sensor checks"),
+    ("Metadata    Title", "sensor_qtp", "Qualification Test Plan for sensor"),
+    ("Metadata    Owner    QA", "sensor", "sensor"),
+])
+def test_conversion_with_title_metadata(tmp_path, monkeypatch, metadata, stem, expected):
+    """A title changes the heading but not the suite's cross-reference target."""
+    robot_file = tmp_path / "input.robot"
+    rst_file = tmp_path / f"{stem}.rst"
+    robot_file.write_text(f"*** Settings ***\n{metadata}\n*** Test Cases ***\nExample\n    No Operation\n")
+    monkeypatch.setattr(sys, "argv", ["robot2rst", "convert", "-i", str(robot_file), "-o", str(rst_file)])
+
+    assert robot2rst_main() == 0
+    content = rst_file.read_text(encoding="utf-8")
+    rule = "=" * len(expected)
+    assert f"\n{rule}\n{expected}\n{rule}\n" in content
+    assert f".. _{stem}:" in content
+
+
 def test_conversion_with_custom_prefix():
     """Test conversion with custom prefix"""
     with tempfile.TemporaryDirectory() as tmpdir:
