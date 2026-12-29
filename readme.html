@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation robot2rst &mdash; mlx.robot2rst 3.7.1 documentation</title>
+  <title>Documentation robot2rst &mdash; mlx.robot2rst 3.8.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/aexmachina/jquery-bonsai/master/jquery.bonsai.css" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=86e43a22"></script>
+      <script src="_static/documentation_options.js?v=948f11bf"></script>
       <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="https://cdn.rawgit.com/aexmachina/jquery-bonsai/master/jquery.bonsai.js"></script>
@@ -158,12 +158,12 @@ Test case names get converted to item IDs with a configurable prefix. Tags can b
 <span class="go">                        Input robot file</span>
 <span class="go">-o RST_FILE, --rst RST_FILE</span>
 <span class="go">                        Output RST file, e.g. my_component_qtp.rst</span>
-<span class="go">--only EXPRESSION     Expression of tags for Sphinx&#39; `only` directive that surrounds all RST content.</span>
+<span class="go">--only EXPRESSION     Expression of tags for Sphinx' `only` directive that surrounds all RST content.</span>
 <span class="go">-p PREFIX, --prefix PREFIX</span>
-<span class="go">                        Overrides the default &#39;QTEST-&#39; prefix.</span>
+<span class="go">                        Overrides the default 'QTEST-' prefix.</span>
 <span class="go">-r [RELATIONSHIPS ...], --relationships [RELATIONSHIPS ...]</span>
 <span class="go">                        Name(s) of the relationship(s) used to link to items in Tags section. Default:</span>
-<span class="go">                        &#39;validates&#39;.</span>
+<span class="go">                        'validates'.</span>
 <span class="go">-t [TAGS ...], --tags [TAGS ...]</span>
 <span class="go">                        Python regexes for matching tags to treat as traceable targets. Matches all by</span>
 <span class="go">                        default.</span>
@@ -171,12 +171,23 @@ Test case names get converted to item IDs with a configurable prefix. Tags can b
 <span class="go">                        Python regexes for matching tags to filter test cases.</span>
 <span class="go">-c [COVERAGE ...], --coverage [COVERAGE ...]</span>
 <span class="go">                        Minimum coverage percentages for the item-matrix(es); 1 value per tag in --tags.</span>
-<span class="go">--type TYPE           Type of test (&#39;q&#39; for qualification, &#39;i&#39; for integration). Default:</span>
-<span class="go">                        &#39;qualification&#39;.</span>
-<span class="go">--trim-suffix         If the suffix of any prefix or --tags argument ends with &#39;_-&#39; it gets trimmed to</span>
-<span class="go">                        &#39;-&#39;.</span>
+<span class="go">--type TYPE           Type of test ('q' for qualification, 'i' for integration). Default:</span>
+<span class="go">                        'qualification'.</span>
+<span class="go">--trim-suffix         If the suffix of any prefix or --tags argument ends with '_-' it gets trimmed to</span>
+<span class="go">                        '-'.</span>
 </pre></div>
 </div>
+<p>To override the top-level heading without changing the output filename or its
+cross-reference target, set the suite’s <code class="docutils literal notranslate"><span class="pre">Title</span></code> metadata:</p>
+<div class="highlight-robotframework notranslate"><div class="highlight"><pre><span></span><span class="gh">*** Settings ***</span>
+<span class="kn">Metadata</span><span class="p">    </span><span class="s">Title</span><span class="p">    </span><span class="s">Sensor qualification tests</span>
+</pre></div>
+</div>
+<p>The metadata name is case-insensitive. Continuation lines are joined with spaces.
+Environment variables and scalar variables from the <code class="docutils literal notranslate"><span class="pre">Variables</span></code> section are replaced
+by their values, and characters with a special meaning in RST are escaped.
+If the title is empty or absent, the heading is derived from the output filename
+as usual, including the <code class="docutils literal notranslate"><span class="pre">_qtp</span></code> and <code class="docutils literal notranslate"><span class="pre">_itp</span></code> naming conventions.</p>
 </section>
 <section id="style-checker-fixer">
 <h3><a class="toc-backref" href="#id4" role="doc-backlink">Style Checker &amp; Fixer</a><a class="headerlink" href="#style-checker-fixer" title="Link to this heading"></a></h3>
@@ -210,7 +221,7 @@ This functionality is provided for test case documentation only.</p>
 <span class="go">  --enable-bold-headers</span>
 <span class="go">                        Make sure that bold lines are seen as header.</span>
 <span class="go">  --trailing-continuation</span>
-<span class="go">                        Add a trailing &#39;...&#39; continuation to preserve a blank line at the</span>
+<span class="go">                        Add a trailing '...' continuation to preserve a blank line at the</span>
 <span class="go">                        end of the docstring.</span>
 </pre></div>
 </div>
@@ -230,7 +241,7 @@ Add this to your <code class="docutils literal notranslate"><span class="pre">.p
 <span class="w">    </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.7.0</span><span class="w">  </span><span class="c1"># Use the latest stable release</span>
 <span class="w">    </span><span class="nt">hooks</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">robot2rst-stylecheck</span>
-<span class="w">        </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;--fix&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;--line-length&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;100&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"--fix"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"--line-length"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"100"</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
 </section>
@@ -239,7 +250,7 @@ Add this to your <code class="docutils literal notranslate"><span class="pre">.p
 <p>To include the script’s output in your documentation you want to add the aforementioned extension to your
 <code class="docutils literal notranslate"><span class="pre">extensions</span></code> list in your <em>conf.py</em> like so:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;mlx.traceability&#39;</span><span class="p">,</span>
+    <span class="s1">'mlx.traceability'</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
