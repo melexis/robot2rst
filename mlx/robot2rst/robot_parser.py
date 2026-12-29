@@ -37,6 +37,36 @@ class ParserApplication(ModelVisitor):
     def run(self):
         """Runs the parser on the parsed Robot Framework model."""
         self.visit(self.model)
+        title = self.replace_variables(self.replace_env_variables(self.title))
+        self.title = ' '.join(title.split())
+
+    @staticmethod
+    def replace_env_variables(text):
+        """Replaces references to environment variables, e.g. '%{HOME}', by their values.
+
+        Args:
+            text (str): Text that may contain references to environment variables.
+
+        Returns:
+            str: Text in which references to existing environment variables have been replaced.
+        """
+        for var_name in re.findall(r'%\{(.+?)\}', text):
+            if var_name in os.environ:
+                text = text.replace(f'%{{{var_name}}}', os.environ[var_name])
+        return text
+
+    def replace_variables(self, text):
+        """Replaces references to variables from the 'Variables' section by their values.
+
+        Args:
+            text (str): Text that may contain references to variables.
+
+        Returns:
+            str: Text in which references to known variables have been replaced.
+        """
+        for variable, value in self.variables.items():
+            text = text.replace(variable, value)
+        return text
 
     def visit_Metadata(self, node):
         """Keep the suite title on a single line for the RST heading."""
@@ -82,9 +112,7 @@ class ParserApplication(ModelVisitor):
             elif element_type == Token.TAGS:
                 tags = [el.value for el in element.tokens if el.type == Token.ARGUMENT]
 
-        for var_name in re.findall(r'%\{(.+?)\}', doc):
-            if var_name in os.environ:
-                doc = doc.replace(f'%{{{var_name}}}', os.environ[var_name])
+        doc = self.replace_env_variables(doc)
 
         if self.evaluate_inclusion(tags):
             self.tests.append(self.TestAttributes(node.name, doc, tags))

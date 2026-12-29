@@ -108,6 +108,8 @@ cross-reference target, set the suite's ``Title`` metadata:
     Metadata    Title    Sensor qualification tests
 
 The metadata name is case-insensitive. Continuation lines are joined with spaces.
+Environment variables and scalar variables from the ``Variables`` section are replaced
+by their values, and characters with a special meaning in RST are escaped.
 If the title is empty or absent, the heading is derived from the output filename
 as usual, including the ``_qtp`` and ``_itp`` naming conventions.
 

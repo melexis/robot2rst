@@ -233,6 +233,31 @@ def test_conversion_with_title_metadata(tmp_path, monkeypatch, metadata, stem, e
     assert f".. _{stem}:" in content
 
 
+@pytest.mark.parametrize("title, expected", [
+    ("${PRODUCT} checks", "Sensor X checks"),
+    ("%{TITLE_VAR} checks", "from env checks"),
+    ("${UNKNOWN} checks", "${UNKNOWN} checks"),
+    ("${PATTERN} checks", r"rx\_\* checks"),
+    (r"*all `pins_ of |x\y", r"\*all \`pins\_ of \|x\\y"),
+    ("${BLANK}", "Qualification Test Plan for sensor"),
+])
+def test_title_metadata_substitution_and_escaping(tmp_path, monkeypatch, title, expected):
+    """Variables in the title are replaced and RST markup characters are escaped."""
+    robot_file = tmp_path / "input.robot"
+    rst_file = tmp_path / "sensor_qtp.rst"
+    robot_file.write_text(
+        f"*** Settings ***\nMetadata    Title    {title}\n"
+        "*** Variables ***\n${PRODUCT}    Sensor X\n${PATTERN}    rx_*\n${BLANK}\n"
+        "*** Test Cases ***\nExample\n    No Operation\n"
+    )
+    monkeypatch.setenv("TITLE_VAR", "from env")
+    monkeypatch.setattr(sys, "argv", ["robot2rst", "convert", "-i", str(robot_file), "-o", str(rst_file)])
+
+    assert robot2rst_main() == 0
+    rule = "=" * len(expected)
+    assert f"\n{rule}\n{expected}\n{rule}\n" in rst_file.read_text(encoding="utf-8")
+
+
 def test_conversion_with_custom_prefix():
     """Test conversion with custom prefix"""
     with tempfile.TemporaryDirectory() as tmpdir:
