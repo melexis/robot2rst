@@ -1,9 +1,9 @@
 <%
 import re
 
-title = suite
+title = re.sub(r"([\\*`|_])", r"\\\1", parser.title) or suite
 match = re.match(r"(.+)_[qi]tp", suite)
-if match:
+if match and not parser.title:
     title = f"{test_type.capitalize()} Test Plan for {match.group(1)}"
 
 def to_traceable_item(name, prefix=''):
@@ -45,9 +45,7 @@ def generate_body(input_string):
     indent = ' ' * 4
     newline = '\n'
     line_separator = newline + indent
-    for variable, value in parser.variables.items():
-        if variable in input_string:
-            input_string = input_string.replace(variable, value)
+    input_string = parser.replace_variables(input_string)
     input_string = input_string.replace(r'\r', '').strip()
     lines = input_string.split(newline)
     intermediate_output = indent
